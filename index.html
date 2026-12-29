@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="id" data-style="dusk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Benta</title>
+<meta name="description" content="Satu halaman personal untuk Benta dari Benta.">
+<meta property="og:title" content="Untuk Benta">
+<meta property="og:description" content="Satu halaman kecil untuk kamu.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9edf5;--ink:#1d2742;--soft:#566085;--frame:#d3daea;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#171d30;--ink:#eef0f7;--soft:#a7b0d0;--frame:#252d47}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171d30;--ink:#eef0f7;--soft:#a7b0d0;--frame:#252d47}
+:root[data-theme="light"]{color-scheme:light;--bg:#e9edf5;--ink:#1d2742;--soft:#566085;--frame:#d3daea}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.75 Figtree,system-ui,sans-serif;transition:background .25s ease,color .25s ease;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{max-width:920px;margin:auto;padding:clamp(32px,7vw,80px) 22px 48px}
+h1{font:400 clamp(72px,21vw,190px)/.95 Fraunces,Georgia,serif;letter-spacing:-.03em}
+.sub{color:var(--soft);margin:14px 0 36px;max-width:34ch}
+.foto{position:relative;background:var(--frame);overflow:hidden;display:grid;place-items:center;color:var(--soft)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent}
+.utama{aspect-ratio:4/5;border-radius:999px 999px 8px 8px;max-width:520px;margin:auto}
+.surat{max-width:30em;margin:56px auto;font:400 clamp(19px,2.6vw,23px)/1.7 Fraunces,Georgia,serif}
+.surat p+p{margin-top:1em}
+.dua{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;padding-bottom:4px}
+.dua::-webkit-scrollbar{display:none}
+.dua.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.dua .foto{flex:0 0 78%;aspect-ratio:3/4;border-radius:12px;scroll-snap-align:start;user-select:none}
+.dua .foto img{pointer-events:none}
+@media (min-width:640px){.dua .foto{flex:0 0 min(46%,380px)}}
+.galeri-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.galeri-dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.galeri-dot{width:7px;height:7px;border-radius:999px;border:0;background:var(--frame);cursor:pointer;padding:0;transition:width .25s ease,background .25s ease}
+.galeri-dot.active{width:20px;background:var(--soft)}
+.galeri-arrows{display:flex;gap:8px}
+.galeri-btn{width:34px;height:34px;border-radius:999px;border:1px solid var(--frame);background:transparent;color:var(--soft);font:500 18px/1 Figtree,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;transition:color .2s ease,border-color .2s ease,opacity .2s ease}
+.galeri-btn:hover:not(:disabled){color:var(--ink);border-color:var(--soft)}
+.galeri-btn:disabled{opacity:.35;cursor:default}
+footer{margin-top:56px;text-align:right}
+footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
+
+/* Preset 2: Senja Lembut — Tata letak default, palet dusty rose lembut */
+:root[data-style="dusk"]{--bg:#f4ebee;--ink:#341f27;--soft:#7e5c69;--frame:#e6d3da}
+@media (prefers-color-scheme:dark){:root[data-style="dusk"]:not([data-theme="light"]){--bg:#22161b;--ink:#f5eaee;--soft:#c2a3af;--frame:#332128}}
+:root[data-style="dusk"][data-theme="dark"]{--bg:#22161b;--ink:#f5eaee;--soft:#c2a3af;--frame:#332128}
+
+/* Preset 3: Kertas Hangat — Natural, krem editorial, galeri geser 4:3 */
+:root[data-style="warm"]{--bg:#f6f1e9;--ink:#2b211b;--soft:#7c6a5c;--frame:#e6ddd0}
+@media (prefers-color-scheme:dark){:root[data-style="warm"]:not([data-theme="light"]){--bg:#1f1916;--ink:#f2ebe1;--soft:#baa999;--frame:#2f2621}}
+:root[data-style="warm"][data-theme="dark"]{--bg:#1f1916;--ink:#f2ebe1;--soft:#baa999;--frame:#2f2621}
+:root[data-style="warm"] h1{font-family:"Cormorant Garamond",Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+:root[data-style="warm"] .utama{border-radius:16px;box-shadow:0 18px 44px rgba(43,33,27,.10)}
+:root[data-style="warm"] .surat{font-family:"Cormorant Garamond",Fraunces,Georgia,serif;font-size:clamp(21px,2.8vw,25px);line-height:1.68}
+:root[data-style="warm"] .dua .foto{flex:0 0 82%;aspect-ratio:4/3;border-radius:12px;box-shadow:0 10px 26px rgba(43,33,27,.08)}
+@media (min-width:640px){:root[data-style="warm"] .dua .foto{flex:0 0 56%}}
+
+/* Preset 4: Pagi Teduh — Natural, hijau sage lembut, foto & galeri geser 1:1 */
+:root[data-style="sage"]{--bg:#e8efe9;--ink:#1c2b22;--soft:#546b5d;--frame:#d1ded4}
+@media (prefers-color-scheme:dark){:root[data-style="sage"]:not([data-theme="light"]){--bg:#141e18;--ink:#eaf2ec;--soft:#9eb5a6;--frame:#223027}}
+:root[data-style="sage"][data-theme="dark"]{--bg:#141e18;--ink:#eaf2ec;--soft:#9eb5a6;--frame:#223027}
+:root[data-style="sage"] .utama{aspect-ratio:1/1;border-radius:26px;max-width:480px}
+:root[data-style="sage"] .dua .foto{flex:0 0 64%;aspect-ratio:1/1;border-radius:18px}
+@media (min-width:640px){:root[data-style="sage"] .dua .foto{flex:0 0 calc((100% - 28px) / 3)}}
+
+/* Preset 5: Malam Bintang — Natural gelap tanpa kotak teks, nuansa malam elegan */
+:root[data-style="midnight"]{color-scheme:dark;--bg:#0f1524;--ink:#eef1fa;--soft:#95a4c8;--frame:#1c253d}
+:root[data-style="midnight"] .utama{aspect-ratio:4/5;border-radius:14px;max-width:500px;box-shadow:0 24px 60px rgba(0,0,0,.38)}
+:root[data-style="midnight"] .dua .foto{flex:0 0 76%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+@media (min-width:640px){:root[data-style="midnight"] .dua .foto{flex:0 0 min(46%,380px)}}
+.suka{max-width:30em;margin:0 auto 56px}
+.suka h2{font:400 28px/1.3 Fraunces,Georgia,serif;margin-bottom:8px}
+.suka ol{list-style:none;counter-reset:n}
+.suka li{counter-increment:n;display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--frame)}
+.suka li::before{content:counter(n,decimal-leading-zero);color:var(--soft);font-family:Fraunces,Georgia,serif}
+[hidden]{display:none!important}
+main{position:relative;z-index:1}
+#efek{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#efek i{position:absolute;display:block;background:var(--soft)}
+#efek.stars i{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:kelip ease-in-out infinite}
+#efek.glow i{border-radius:50%;box-shadow:0 0 14px 4px var(--soft);opacity:0;animation:terbang linear infinite}
+#efek.petals i{border-radius:100% 0 100% 0;background:#d9909f;opacity:0;animation:jatuh linear infinite}
+#efek.shooting i{width:110px;height:1.5px;background:linear-gradient(90deg,transparent,var(--ink));opacity:0;animation:meteor linear infinite}
+#efek.love i,.pop{background:#e0758f;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16 0 12 0 6.5 0 2.8 2.9 0 6.3 0 8.7 0 10.8 1.4 12 3.4 13.2 1.4 15.3 0 17.7 0 21.1 0 24 2.8 24 6.5 24 12 19 16 12 22z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16 0 12 0 6.5 0 2.8 2.9 0 6.3 0 8.7 0 10.8 1.4 12 3.4 13.2 1.4 15.3 0 17.7 0 21.1 0 24 2.8 24 6.5 24 12 19 16 12 22z'/%3E%3C/svg%3E") center/contain no-repeat}
+#efek.love i{opacity:0;animation:hati linear infinite}
+.pop{position:fixed;z-index:5;width:16px;height:16px;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes hati{12%{opacity:.6}50%{transform:translate(-22px,-55vh) scale(1.1)}85%{opacity:.35}to{transform:translate(18px,-112vh) scale(.9)}}
+@keyframes pop{to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}
+@keyframes kelip{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.7;transform:scale(1)}}
+@keyframes terbang{15%{opacity:.5}80%{opacity:.25}to{transform:translate(30px,-105vh)}}
+@keyframes jatuh{10%{opacity:.7}85%{opacity:.5}to{transform:translate(60px,110vh) rotate(540deg)}}
+@keyframes meteor{0%{opacity:0;transform:rotate(145deg) translateX(0)}4%{opacity:.7}18%,100%{opacity:0;transform:rotate(145deg) translateX(520px)}}
+@media (prefers-reduced-motion:reduce){#efek{display:none}}
+/* Sentuhan akhir */
+.sub{text-wrap:balance}
+.surat p,.suka li{text-wrap:pretty}
+.utama{box-shadow:0 18px 44px rgba(20,28,45,.14)}
+.surat,.suka{margin-top:64px;margin-bottom:64px}
+.suka li:last-child{border-bottom:0}
+.galeri-btn{width:40px;height:40px}
+.galeri-btn:focus-visible,.galeri-dot:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--frame)}
+main{animation:hadir 1s ease both}
+@keyframes hadir{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+#gate{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .9s ease,visibility .9s}
+#gate h2{font:italic 400 clamp(44px,12vw,72px)/1.1 "Cormorant Garamond",Georgia,serif}
+#gate p{color:var(--soft)}
+#gate button{margin-top:18px;font:500 15px Figtree,system-ui,sans-serif;letter-spacing:.08em;color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:999px;padding:12px 44px;cursor:pointer;transition:background .25s,color .25s}
+#gate button:hover,#gate button:focus-visible{background:var(--ink);color:var(--bg)}
+#gate.open{opacity:0;visibility:hidden}
+body:has(#gate:not(.open)){overflow:hidden}
+.kutipan{max-width:16em;margin:104px auto;text-align:center;font:italic 400 clamp(32px,8vw,52px)/1.3 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
+.kenal,.harapan{text-align:center;margin:104px auto}
+.kenal p{color:var(--soft)}
+.kenal b{display:block;margin-top:8px;font:400 clamp(38px,10vw,68px)/1.2 Fraunces,Georgia,serif;text-wrap:balance}
+.harapan{max-width:26em}
+.harapan h2{font:400 28px/1.3 Fraunces,Georgia,serif;margin-bottom:12px}
+.harapan ul{list-style:none}
+.harapan li{padding:22px 0;text-wrap:balance}
+.harapan li+li::before{content:"";display:block;width:36px;height:1px;background:var(--soft);margin:0 auto 22px;position:relative;top:-22px}
+.penutup{max-width:20em;margin:72px auto 0;text-align:center;color:var(--soft);font:italic 400 26px/1.45 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
+#efek.bubble i{background:radial-gradient(circle at 32% 30%,#fff,rgba(242,155,181,.35) 45%,rgba(229,138,166,.55));border-radius:50%;opacity:0;animation:terbang linear infinite}
+#efek.kupu i{background:#e87f9f;opacity:0;animation:kupu linear infinite;-webkit-mask:var(--k) center/contain no-repeat;mask:var(--k) center/contain no-repeat;--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M12 9C10 3 4 0 1 2c-2 3 1 9 7 9-5 1-6 7-2 8 3 1 5-3 6-6 1 3 3 7 6 6 4-1 3-7-2-8 6 0 9-6 7-9-3-2-9 1-11 7z'/%3E%3C/svg%3E")}
+@keyframes kupu{10%{opacity:.75}25%{transform:translate(30px,-25vh) scaleX(.45)}50%{transform:translate(-25px,-55vh) scaleX(1)}75%{transform:translate(25px,-80vh) scaleX(.45);opacity:.6}to{transform:translate(-10px,-112vh)}}
+.utama{aspect-ratio:3/4;border-radius:22px}
+.foto{cursor:zoom-in}
+#zoom{margin:auto;border:0;background:transparent;max-width:94vw;max-height:90vh;overflow:hidden;cursor:zoom-out}
+#zoom img{display:block;max-width:94vw;max-height:85vh;border-radius:18px}
+#zoom::backdrop{background:rgba(60,20,36,.72);backdrop-filter:blur(8px)}
+:root .foto.utama{aspect-ratio:3/4;border-radius:18px}
+.lupa{max-width:30em;margin:88px auto}
+.lupa h2{font:400 28px/1.3 Fraunces,Georgia,serif;text-align:center;margin-bottom:36px}
+#open-list>div{max-width:17em;margin-top:30px}
+#open-list>div:nth-child(even){margin-left:auto;text-align:right}
+.lupa b{display:block;font:italic 500 27px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+.raung{margin:96px auto;max-width:520px;text-align:center;border-radius:18px;overflow:hidden;background:linear-gradient(#f9d9e2,#fbe9ee 70%)}
+.raung{color:#4d2a38}
+.raung .isi{padding:32px 24px 0}
+.raung h2{font:400 16px Figtree,system-ui,sans-serif;color:#8d5368}
+.raung b{display:block;font:italic 500 clamp(56px,16vw,84px)/1.1 "Cormorant Garamond",Georgia,serif}
+.raung p{max-width:22em;margin:6px auto 0}
+.raung svg{display:block;width:100%;height:auto}
+html:root:root:root{color-scheme:dark;--bg:#121722;--ink:#ebe7e0;--soft:#959eae;--frame:#1d2432}
+html:root:root:root body{background:var(--bg);color:var(--ink)}
+html:root .foto.utama{aspect-ratio:4/5;max-width:520px;border-radius:4px;box-shadow:none}
+.hero-head{max-width:520px;margin:24px auto 0;text-align:left}
+html:root .hero-head h1{font:300 clamp(48px,14vw,72px)/1.05 Fraunces,Georgia,serif}
+html:root .hero-head .sub{margin:10px 0 0}
+html:root main h2{font:400 22px/1.3 Fraunces,Georgia,serif;text-align:left;margin-bottom:18px}
+html:root .kutipan{font:300 26px/1.45 Fraunces,Georgia,serif;text-align:left;border-top:1px solid #333c4e;border-bottom:1px solid #333c4e;padding:32px 0}
+html:root #open-list>div{max-width:none;margin:0;text-align:left;border-top:1px solid #333c4e;padding:18px 0}
+html:root .lupa b{font:400 18px/1.4 Fraunces,Georgia,serif;color:#d8a764;margin-bottom:4px}
+html:root .harapan,html:root .harapan li{text-align:left;margin-inline:0}
+html:root .raung{background:none;border-radius:0;text-align:left;color:var(--ink)}
+html:root .raung .isi{padding:0}
+html:root .raung h2{margin:0;color:var(--soft);font:400 15px Figtree,system-ui,sans-serif}
+html:root .raung b{font:300 52px/1.2 Fraunces,Georgia,serif;color:#d8a764}
+html:root .raung p{margin:4px 0 20px;max-width:26em}
+html:root #gate{background:var(--bg);color:var(--ink)}
+html:root #gate h2{font:300 34px/1.3 Fraunces,Georgia,serif}
+#efek.glow i{background:#d8a764;box-shadow:0 0 8px 2px rgba(216,167,100,.6)}
+#efek.love i,#efek.petals i,#efek.kupu i{background:#8ba3c9}
+</style>
+<!-- Data & tema dimuat dulu, supaya halaman pertama kali tampil sudah benar -->
+<script src="/api/boot"></script>
+<script>
+(() => {
+  const c = window.__CFG;
+  if (!c) return;
+  const root = document.documentElement;
+  if (c.style && c.style !== "classic") root.setAttribute("data-style", c.style);
+  if (c.theme === "light" || c.theme === "dark") root.setAttribute("data-theme", c.theme);
+})();
+</script>
+</head>
+<body>
+<audio id="bg-audio" preload="auto" playsinline></audio>
+<div id="efek" aria-hidden="true"></div>
+<dialog id="zoom" aria-label="Foto diperbesar"><img alt=""></dialog>
+<div id="gate">
+  <div class="tiket">
+    <small>Tiket pendakian</small>
+    <h2 id="gate-name">Benta</h2>
+    <p>Dari <span id="gate-from">Jane</span>, khusus buat kamu.</p>
+    <hr>
+    <button type="button" id="gate-btn">Mulai jalan</button>
+  </div>
+</div>
+<main>
+  <div class="hero-head">
+    <h1 id="page-title">Benta</h1>
+    <p class="sub" id="page-subtitle">Aku nggak pandai ngomong panjang, jadi aku bikin satu halaman ini buat kamu.</p>
+  </div>
+
+  <div class="foto utama" id="main-photo-frame">
+    <span>Foto utama Benta</span>
+    <img id="main-photo-img" src="assets/kosong.svg" alt="Benta" onerror="this.remove()">
+  </div>
+
+  <section class="surat" id="letter-body">
+    <p>Makasih sudah ada.</p>
+    <p>Makasih buat obrolan yang kadang nggak penting tapi tetap aku tunggu, buat sabarmu waktu aku lagi nyebelin, dan buat hari biasa yang jadi terasa tenang karena ada kamu.</p>
+    <p>Mungkin aku nggak selalu pintar nunjukin perasaan lewat kata-kata. Tapi di balik semua hal kecil yang kita lewatin bareng, aku benar-benar sayang sama kamu—bukan cuma pas lagi senang, tapi juga pas hari lagi berat dan kita tetap milih buat jalan bareng.</p>
+    <p>Aku nggak janji selalu sempurna. Tapi aku mau terus jaga ini, terus belajar jadi lebih baik, dan aku senang usahanya buat kamu.</p>
+  </section>
+
+  <p class="kutipan" id="quote" hidden></p>
+
+  <section class="suka" id="likes" hidden>
+    <h2>Yang aku suka dari kamu</h2>
+    <ol id="likes-list"></ol>
+  </section>
+
+  <section class="lupa" id="open-when" hidden>
+    <h2>Walau lagi jauh</h2>
+    <div id="open-list"></div>
+  </section>
+
+  <div class="galeri-wrap" id="gallery-wrap">
+    <div class="dua" id="gallery-grid" aria-label="Galeri foto">
+      <div class="foto"><span>Foto 2</span><img src="assets/kosong.svg" alt="Benta" onerror="this.remove()"></div>
+      <div class="foto"><span>Foto 3</span><img src="assets/kosong.svg" alt="Benta" onerror="this.remove()"></div>
+    </div>
+    <div class="galeri-nav" id="gallery-nav">
+      <div class="galeri-dots" id="gallery-dots" aria-hidden="true"></div>
+      <div class="galeri-arrows">
+        <button type="button" class="galeri-btn" id="gallery-prev" aria-label="Foto sebelumnya">&lsaquo;</button>
+        <button type="button" class="galeri-btn" id="gallery-next" aria-label="Foto berikutnya">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="kenal" id="met" hidden>
+    <p>Pertama kenal</p>
+    <b id="met-date"></b>
+  </section>
+
+  <section class="harapan" id="wishes" hidden>
+    <h2>Harapan aku</h2>
+    <ul id="wishes-list"></ul>
+  </section>
+
+  <section class="raung" id="raung" hidden>
+    <div class="isi">
+      <h2>Wishlist kita berdua</h2>
+      <b id="raung-title"></b>
+      <p id="raung-text"></p>
+    </div>
+    <svg viewBox="0 0 400 170" aria-hidden="true">
+      <circle cx="318" cy="44" r="18" fill="#e7b46a"/>
+      <path d="M0 132L70 92l46 22 60-30 70 40 62-28 92 42v32H0z" fill="#31476b"/>
+      <path d="M20 170L142 58l14 8 12-12 20 10 18-8 16 12 18-6 140 108z" fill="#4a6491"/>
+      <path d="M0 170v-24l78-20 92 30 84-24 146 26v12z" fill="#22324f"/>
+    </svg>
+  </section>
+
+  <footer><span id="sig-label">Dari aku,</span><b id="sig-name">Benta</b></footer>
+  <p class="penutup" id="closing"></p>
+</main>
+
+<script>
+(() => {
+  const audio = document.getElementById("bg-audio");
+  const pageTitle = document.getElementById("page-title");
+  const pageSubtitle = document.getElementById("page-subtitle");
+  const mainFrame = document.getElementById("main-photo-frame");
+  const letterBody = document.getElementById("letter-body");
+  const galleryGrid = document.getElementById("gallery-grid");
+  const galleryNav = document.getElementById("gallery-nav");
+  const galleryDots = document.getElementById("gallery-dots");
+  const galleryPrev = document.getElementById("gallery-prev");
+  const galleryNext = document.getElementById("gallery-next");
+  const sigLabel = document.getElementById("sig-label");
+  const sigName = document.getElementById("sig-name");
+
+  let musicConfig = {
+    url: "assets/music.mp3",
+    enabled: true,
+    loop: true,
+    background: true
+  };
+  let hasStarted = false;
+  let tryingPlay = false;
+  const gate = document.getElementById("gate");
+  document.getElementById("gate-btn").addEventListener("click", () => {
+    gate.classList.add("open");
+    tryStartAudio();
+  });
+  const INTERACTION_EVENTS = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown", "scroll", "wheel"];
+
+  function applyTheme(theme, style) {
+    if (style && style !== "classic") {
+      document.documentElement.setAttribute("data-style", style);
+    } else {
+      document.documentElement.removeAttribute("data-style");
+    }
+
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+  }
+
+  function setEffect(name) {
+    const layer = document.getElementById("efek");
+    const count = { glow: 9, petals: 18, love: 10, bubble: 18, kupu: 9 }[name] || 0;
+    layer.className = count ? name : "";
+    layer.replaceChildren();
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("i");
+      const r = Math.random;
+      const size = name === "kupu" ? 18 + r() * 14 : name === "bubble" ? 12 + r() * 22 : name === "petals" ? 9 + r() * 9 : name === "love" ? 9 + r() * 13 : 3 + r() * 4;
+      const time = 9 + r() * 8;
+      el.style.left = `${r() * 100}%`;
+      el.style.top = name === "petals" ? "-24px" : "102%";
+      el.style.width = el.style.height = `${size}px`;
+      el.style.animationDuration = `${time}s`;
+      el.style.animationDelay = `${-r() * time}s`;
+      layer.appendChild(el);
+    }
+  }
+  window.setEffect = setEffect;
+
+  // Hati kecil muncul di tempat layar diketuk, hanya saat efek hati aktif
+  window.addEventListener("click", (e) => {
+    if (document.getElementById("efek").className !== "love") return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 6; i++) {
+      const el = document.createElement("i");
+      el.className = "pop";
+      el.style.cssText = `left:${e.clientX - 8}px;top:${e.clientY - 8}px;--x:${Math.random() * 100 - 50}px;--y:${-30 - Math.random() * 70}px`;
+      el.addEventListener("animationend", () => el.remove());
+      document.body.appendChild(el);
+    }
+  });
+
+  function createPhotoImg(src, altText) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = altText;
+    img.addEventListener("error", () => img.remove());
+    return img;
+  }
+
+  function renderPage(cfg) {
+    applyTheme(cfg.theme, cfg.style);
+    setEffect(cfg.effect);
+    document.getElementById("gate-name").textContent = cfg.title || "Benta";
+    const $ = (id) => document.getElementById(id);
+    $("quote").textContent = cfg.quote || "";
+    $("quote").hidden = !cfg.quote;
+    $("closing").textContent = cfg.closing || "";
+    const met = new Date(`${cfg.startDate}T00:00:00`);
+    $("met").hidden = Number.isNaN(met.getTime());
+    $("met-date").textContent = $("met").hidden ? "" : met.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    const wishes = cfg.wishes || [];
+    $("wishes").hidden = !wishes.length;
+    $("wishes-list").replaceChildren(...wishes.map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }));
+    const likes = cfg.likes || [];
+    document.getElementById("likes").hidden = !likes.length;
+    document.getElementById("likes-list").replaceChildren(...likes.map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }));
+    const lupa = (cfg.openWhen || []).map((line) => {
+      const [judul, ...isi] = line.split("|");
+      const d = document.createElement("div");
+      const t = document.createElement("b");
+      const p = document.createElement("p");
+      t.textContent = judul.trim();
+      p.textContent = isi.join("|").trim();
+      d.append(t, p);
+      return d;
+    });
+    $("open-when").hidden = !lupa.length;
+    $("open-list").replaceChildren(...lupa);
+    $("raung").hidden = !cfg.wishlistTitle;
+    $("raung-title").textContent = cfg.wishlistTitle || "";
+    $("raung-text").textContent = cfg.wishlistText || "";
+    document.getElementById("gate-from").textContent = cfg.signatureName || "aku";
+    requestAnimationFrame(updateGalleryState);
+
+    document.title = cfg.title ? `Untuk ${cfg.title}` : "Untuk Benta";
+    pageTitle.textContent = cfg.title || "Benta";
+    pageSubtitle.textContent = cfg.subtitle || "";
+
+    mainFrame.innerHTML = "";
+    const mainSpan = document.createElement("span");
+    mainSpan.textContent = `Foto utama ${cfg.title || "Benta"}`;
+    mainFrame.appendChild(mainSpan);
+    if (cfg.mainPhoto) {
+      mainFrame.appendChild(createPhotoImg(cfg.mainPhoto, cfg.title || "Benta"));
+    }
+
+    letterBody.innerHTML = "";
+    (cfg.paragraphs || []).forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      letterBody.appendChild(p);
+    });
+
+    galleryGrid.innerHTML = "";
+    (cfg.galleryPhotos || []).forEach((src, index) => {
+      const box = document.createElement("div");
+      box.className = "foto";
+      const label = document.createElement("span");
+      label.textContent = `Foto ${index + 2}`;
+      box.appendChild(label);
+      box.appendChild(createPhotoImg(src, `${cfg.title || "Benta"} ${index + 2}`));
+      galleryGrid.appendChild(box);
+    });
+    setupGalleryControls();
+
+    sigLabel.textContent = cfg.signatureLabel || "Dari aku,";
+    sigName.textContent = cfg.signatureName || "Benta";
+
+    setupMusic({
+      url: cfg.musicUrl || "",
+      enabled: cfg.musicEnabled !== false,
+      loop: Boolean(cfg.musicLoop),
+      background: cfg.musicBackground !== false
+    });
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: `Lagu untuk ${cfg.title || "Benta"}`, artist: cfg.signatureName || "" });
+    }
+  }
+
+  function removeInteractionListeners() {
+    INTERACTION_EVENTS.forEach((evt) => {
+      window.removeEventListener(evt, handleFirstInteraction);
+    });
+  }
+
+  async function tryStartAudio() {
+    if (!gate.classList.contains("open") || !musicConfig.enabled || !musicConfig.url || document.hidden || tryingPlay) return;
+    if (hasStarted && !audio.paused) return;
+
+    tryingPlay = true;
+    try {
+      await audio.play();
+      hasStarted = true;
+      removeInteractionListeners();
+    } catch {
+      // Browser menahan autoplay sebelum ada sentuhan/guliran pengguna
+    } finally {
+      tryingPlay = false;
+    }
+  }
+
+  function handleFirstInteraction(e) {
+    if (!gate.classList.contains("open")) return;
+    if (hasStarted) {
+      removeInteractionListeners();
+      return;
+    }
+    tryStartAudio();
+  }
+
+  function pauseAudioOnLeave() {
+    if (musicConfig.background) return;
+    if (!audio.paused) {
+      audio.pause();
+    }
+  }
+
+  function setupMusic(nextMusic) {
+    musicConfig = nextMusic;
+    removeInteractionListeners();
+
+    if (!musicConfig.enabled || !musicConfig.url) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      hasStarted = false;
+      return;
+    }
+
+    if (audio.getAttribute("src") !== musicConfig.url) {
+      audio.setAttribute("src", musicConfig.url);
+      hasStarted = false;
+    }
+    audio.loop = musicConfig.loop;
+
+    INTERACTION_EVENTS.forEach((evt) => {
+      window.addEventListener(evt, handleFirstInteraction, { passive: true });
+    });
+
+    tryStartAudio();
+  }
+
+  function setupGalleryControls() {
+    const slides = Array.from(galleryGrid.querySelectorAll(".foto"));
+    galleryDots.innerHTML = "";
+
+    if (slides.length <= 1) {
+      galleryNav.style.display = "none";
+      return;
+    }
+
+    galleryNav.style.display = "flex";
+    slides.forEach((slide, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "galeri-dot" + (index === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Lihat foto ${index + 1}`);
+      dot.addEventListener("click", () => {
+        galleryGrid.scrollTo({ left: slide.offsetLeft - galleryGrid.offsetLeft, behavior: "smooth" });
+      });
+      galleryDots.appendChild(dot);
+    });
+
+    updateGalleryState();
+  }
+
+  function getActiveSlideIndex() {
+    const slides = Array.from(galleryGrid.querySelectorAll(".foto"));
+    if (!slides.length) return 0;
+    const baseLeft = galleryGrid.offsetLeft;
+    const scrollPos = galleryGrid.scrollLeft;
+    let closestIndex = 0;
+    let minDiff = Infinity;
+    slides.forEach((slide, idx) => {
+      const diff = Math.abs((slide.offsetLeft - baseLeft) - scrollPos);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIndex = idx;
+      }
+    });
+    return closestIndex;
+  }
+
+  function updateGalleryState() {
+    const slides = Array.from(galleryGrid.querySelectorAll(".foto"));
+    const dots = Array.from(galleryDots.querySelectorAll(".galeri-dot"));
+    const activeIdx = getActiveSlideIndex();
+    dots.forEach((dot, idx) => dot.classList.toggle("active", idx === activeIdx));
+
+    const maxScroll = Math.max(0, galleryGrid.scrollWidth - galleryGrid.clientWidth - 2);
+    galleryPrev.disabled = galleryGrid.scrollLeft <= 2;
+    galleryNext.disabled = galleryGrid.scrollLeft >= maxScroll;
+  }
+
+  function stepGallery(direction) {
+    const slides = Array.from(galleryGrid.querySelectorAll(".foto"));
+    if (!slides.length) return;
+    const stepSize = slides[0].getBoundingClientRect().width + 14;
+    galleryGrid.scrollBy({ left: direction * stepSize, behavior: "smooth" });
+  }
+
+  galleryPrev.addEventListener("click", () => stepGallery(-1));
+  galleryNext.addEventListener("click", () => stepGallery(1));
+  galleryGrid.addEventListener("scroll", () => {
+    updateGalleryState();
+    handleFirstInteraction();
+  }, { passive: true });
+  window.addEventListener("resize", updateGalleryState);
+
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+
+  galleryGrid.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    dragStartX = e.pageX;
+    dragStartScroll = galleryGrid.scrollLeft;
+    galleryGrid.classList.add("dragging");
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    galleryGrid.scrollLeft = dragStartScroll - (e.pageX - dragStartX);
+  });
+  window.addEventListener("mouseup", () => {
+    if (!isDragging) return;
+    isDragging = false;
+    galleryGrid.classList.remove("dragging");
+  });
+
+  setupGalleryControls();
+
+  const zoom = document.getElementById("zoom");
+  let downX = 0;
+  window.addEventListener("pointerdown", (e) => { downX = e.clientX; });
+  document.querySelector("main").addEventListener("click", (e) => {
+    const img = e.target.closest(".foto")?.querySelector("img");
+    if (!img || Math.abs(e.clientX - downX) > 8) return;
+    zoom.querySelector("img").src = img.src;
+    zoom.showModal();
+  });
+  zoom.addEventListener("click", () => zoom.close());
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      pauseAudioOnLeave();
+      return;
+    }
+    if (musicConfig.enabled && musicConfig.url && hasStarted && !audio.ended) {
+      audio.play().catch(() => {});
+    }
+  });
+
+  window.addEventListener("pagehide", pauseAudioOnLeave);
+  window.addEventListener("beforeunload", pauseAudioOnLeave);
+
+  async function init() {
+    if (window.__CFG) {
+      renderPage(window.__CFG);
+      return;
+    }
+    setupMusic(musicConfig);
+
+    try {
+      const res = await fetch("/api/content", { cache: "no-store" });
+      if (res.ok) {
+        const cfg = await res.json();
+        renderPage(cfg);
+      }
+    } catch {
+      // Gunakan konten default statis jika API belum merespons
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

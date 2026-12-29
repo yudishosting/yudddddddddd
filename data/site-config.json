@@ -1,0 +1,43 @@
+{
+  "title": "Benta",
+  "subtitle": "Buat cowokku yang jauh di sana, tapi paling sering aku pikirin.",
+  "paragraphs": [
+    "Hai, kamu.",
+    "Halaman ini sengaja aku bikin buat kamu, biar ada tempat yang bisa kamu buka kapan aja pas lagi kangen atau capek.",
+    "Makasih udah berusaha, udah sabar, dan tetap ada walau kita belum bisa sering ketemu."
+  ],
+  "signatureLabel": "Dari aku,",
+  "signatureName": "Jane",
+  "style": "dusk",
+  "theme": "light",
+  "mainPhoto": "assets/kosong.svg",
+  "galleryPhotos": [
+    "assets/kosong.svg",
+    "assets/kosong.svg"
+  ],
+  "musicUrl": "assets/music.mp3",
+  "musicEnabled": true,
+  "musicLoop": true,
+  "effect": "glow",
+  "musicBackground": true,
+  "likes": [
+    "Caramu tetap ngabarin walau lagi sibuk.",
+    "Sabarmu ngadepin aku.",
+    "Niatmu bikin hal kecil buat aku."
+  ],
+  "quote": "Jauh, tapi tetap kamu yang aku cari tiap ada cerita.",
+  "wishes": [
+    "Bisa cepat ketemu, nggak cuma lewat layar.",
+    "Kamu selalu sehat dan lancar urusannya.",
+    "Tetap saling kabarin, walau lagi jauh."
+  ],
+  "closing": "Jaga diri baik-baik di sana.",
+  "wishlistTitle": "Raung",
+  "wishlistText": "Ketemu dulu, terus kita berangkat. Aku ikut, kamu jangan jalan duluan.",
+  "openWhen": [
+    "Kalau lagi capek. | Istirahat dulu, nggak usah sok kuat. Aku dengerin kalau mau cerita.",
+    "Kalau lagi kangen. | Bilang aja. Aku juga kok.",
+    "Kalau lagi ragu. | Kamu udah sejauh ini. Pelan-pelan, pasti bisa."
+  ],
+  "startDate": ""
+}
