@@ -144,9 +144,6 @@ body:has(#gate:not(.open)){overflow:hidden}
 .raung{background:linear-gradient(#d3ddf0,#e9edf5 70%);color:#1d2742}
 .raung h2{color:#566085}
 #efek i,.pop{filter:none}
-html:root:root #efek.love i,html:root:root #efek.petals i,html:root:root #efek.kupu i,html:root:root .pop{background:#8099cc}
-html:root:root #efek.glow i{background:#8fa8dc;box-shadow:0 0 14px 5px #8fa8dc}
-html:root:root #efek.bubble i{background:radial-gradient(circle at 32% 30%,#fff,rgba(128,153,204,.35) 45%,rgba(90,116,170,.55))}
 .utama{box-shadow:0 18px 40px rgba(29,39,66,.18)}
 .hero-head{text-align:center}.hero-head .sub{margin-inline:auto}
 #page-title span{display:inline-block;animation:huruf .9s cubic-bezier(.2,.8,.2,1) both}
@@ -165,24 +162,46 @@ html:root:root #efek.bubble i{background:radial-gradient(circle at 32% 30%,#fff,
 .utama.buka img{animation:dekat 2.4s .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes buka{from{clip-path:inset(48% 12% 48% 12% round 18px)}to{clip-path:inset(0 round 18px)}}
 @keyframes dekat{from{scale:1.35}}
-html:root:root #gate{background:#050a17;color:#eef3ff;padding-bottom:34vh}
 #gate>canvas{position:absolute;inset:0;width:100%;height:100%}
 #gate>:not(canvas){position:relative}
-html:root:root #gate p{color:#b9c8e8}
-html:root:root #gate button{color:#eef3ff;border-color:#8fb0ff}
-html:root:root:root{color-scheme:dark;--bg:#050a17;--ink:#e8eefb;--soft:#a9bbdd;--frame:#15213d;background:#050a17}
-html:root:root:root body{background:transparent;color:var(--ink)}
+html[data-t="planet"][data-t="planet"]{color-scheme:light;--bg:#eaf0fc;--ink:#15203c;--soft:#4b5d86;--frame:#d7e1f6;--aksen:#3f66c8;background:#eaf0fc}
+html[data-t="planet"].gelap[data-t="planet"].gelap{color-scheme:dark;--bg:#050a17;--ink:#e8eefb;--soft:#a9bbdd;--frame:#15213d;--aksen:#8fb0ff;background:#050a17}
+html[data-t="scorpio"][data-t="scorpio"]{color-scheme:light;--bg:#f6f0e9;--ink:#2a1a14;--soft:#7a5546;--frame:#eadfd3;--aksen:#b4542c;background:#f6f0e9}
+html[data-t="scorpio"].gelap[data-t="scorpio"].gelap{color-scheme:dark;--bg:#08080f;--ink:#f3ede4;--soft:#c4b39c;--frame:#1c1924;--aksen:#ff9a4d;background:#08080f}
+html[data-t="hutan"][data-t="hutan"]{color-scheme:light;--bg:#eef3ec;--ink:#1f2e22;--soft:#54705a;--frame:#d6e3d3;--aksen:#2f8252;background:#eef3ec}
+html[data-t="hutan"].gelap[data-t="hutan"].gelap{color-scheme:dark;--bg:#101a14;--ink:#eaf2ea;--soft:#9fbaa5;--frame:#1d2c22;--aksen:#74cf98;background:#101a14}
+html[data-t="lubang"][data-t="lubang"]{color-scheme:light;--bg:#f5f1ea;--ink:#241a12;--soft:#6e5a45;--frame:#e9dfd0;--aksen:#a85a0e;background:#f5f1ea}
+html[data-t="lubang"].gelap[data-t="lubang"].gelap{color-scheme:dark;--bg:#060504;--ink:#f6efe6;--soft:#c2b29c;--frame:#1d1610;--aksen:#ffae45;background:#060504}
+html[data-t="langit"][data-t="langit"]{color-scheme:light;--bg:#edf2f8;--ink:#15263a;--soft:#4c6076;--frame:#d3dfec;--aksen:#2d6ca8;background:#edf2f8}
+html[data-t="langit"].gelap[data-t="langit"].gelap{color-scheme:dark;--bg:#121a26;--ink:#eaf0f7;--soft:#a3b4c8;--frame:#22303f;--aksen:#74b0e8;background:#121a26}
+html[data-t] body{color:var(--ink);background:transparent}
+html[data-t="langit"] body{background:linear-gradient(170deg,var(--bg),var(--frame) 45%,var(--bg))}
 #galaksi{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-html:root .surat,html:root #open-list>div{background:rgba(13,24,52,.62);border:1px solid rgba(143,176,255,.22);border-radius:18px;padding:18px 20px}
-html:root #open-list>div{margin-top:14px}
-html:root :is(.surat p,.kutipan,main h2,.suka li,.harapan li){text-shadow:0 1px 10px #050a17}
-html:root .lupa b{color:#f2c67c}
-html:root .raung{position:relative;left:auto;translate:none;width:auto;max-width:520px;height:520px;margin:96px auto;padding:0;border-radius:18px;overflow:hidden;background:#06102a;color:#eef3ff;border:1px solid rgba(143,176,255,.22)}
-html:root .raung.muncul{translate:0 48px}html:root .raung.muncul.ada{translate:0}
-html:root .raung canvas{position:absolute;inset:0;width:100%;height:100%}
-html:root .raung .isi{position:relative;z-index:1;padding:28px 22px 0;text-shadow:0 2px 12px #06102a}
-html:root .raung h2{color:#b9c8e8;text-align:center}
-html:root .raung b{color:#fff}
+html[data-t] .lupa b{color:var(--aksen)}
+html[data-t] :is(.surat,#open-list>div){background:color-mix(in srgb,var(--frame) 55%,transparent);border-radius:18px;padding:18px 20px}
+#open-list>div+div{margin-top:14px}
+html[data-t="langit"] .surat{background:none;padding:0}
+html[data-t="hutan"] .suka li{background:var(--frame);border:0;border-radius:14px;padding:16px;margin-top:10px}
+html[data-t="hutan"] .hero-head,html[data-t="hutan"] main h2{text-align:left}
+html[data-t] .raung{position:relative;left:auto;translate:none;width:auto;max-width:520px;height:460px;margin:96px auto;padding:0;border-radius:18px;overflow:hidden;background:linear-gradient(var(--frame),var(--bg))}
+html[data-t] .raung.muncul{translate:0 48px}html[data-t] .raung.muncul.ada{translate:0}
+.raung .isi{position:relative;z-index:1;padding:28px 22px 0}
+html[data-t] .raung :is(h2,b){color:var(--ink);text-align:center}
+.raung::after{content:"";position:absolute;inset:auto 0 0;height:190px;background:var(--aksen);opacity:.75;clip-path:polygon(0 75%,20% 48%,30% 56%,43% 14%,49% 20%,54% 12%,60% 19%,66% 16%,86% 62%,100% 52%,100% 100%,0 100%)}
+html:is([data-t="planet"],[data-t="scorpio"],[data-t="lubang"]) .raung{background:#06102a;color:#eef3ff;height:520px}
+html:is([data-t="planet"],[data-t="scorpio"],[data-t="lubang"]) .raung::after{display:none}
+html:is([data-t="planet"],[data-t="scorpio"],[data-t="lubang"]) .raung :is(h2,b){color:#fff}
+.raung canvas{position:absolute;inset:0;width:100%;height:100%}
+html[data-t] #gate{background:var(--bg);color:var(--ink)}
+html:is([data-t="planet"],[data-t="scorpio"],[data-t="lubang"]) #gate{background:#050a17;color:#eef3ff}
+html:is([data-t="planet"],[data-t="scorpio"],[data-t="lubang"]) #gate :is(p,button:not(:hover)){color:#dbe4ff}
+html:not([data-t="planet"]):not([data-t="scorpio"]):not([data-t="lubang"]) #gate{padding-bottom:0}
+html[data-t] :is(#efek i,.percik){background:var(--aksen)}
+#efek.glow i{box-shadow:0 0 12px 4px var(--aksen)}
+#efek.jatuh i{top:-90px!important;width:2px!important;height:70px!important;border-radius:2px;background:linear-gradient(transparent,var(--aksen))!important;animation:jatuh linear infinite}
+@keyframes jatuh{from{transform:translate(0,0) rotate(28deg)}to{transform:translate(-55vh,120vh) rotate(28deg)}}
+.percik{position:fixed;z-index:20;width:12px;height:12px;pointer-events:none;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:percik .8s ease-out forwards}
+@keyframes percik{to{transform:translate(var(--x),var(--y)) rotate(180deg) scale(.2);opacity:0}}
 </style>
 <!-- Data & tema dimuat dulu, supaya halaman pertama kali tampil sudah benar -->
 <script src="/api/boot"></script>
@@ -320,7 +339,7 @@ html:root .raung b{color:#fff}
 
   function setEffect(name) {
     const layer = document.getElementById("efek");
-    const count = { glow: 22, petals: 18, love: 10, bubble: 18, kupu: 9 }[name] || 0;
+    const count = { glow: 22, petals: 18, love: 10, jatuh: 14, bubble: 18, kupu: 9 }[name] || 0;
     layer.className = count ? name : "";
     layer.replaceChildren();
     for (let i = 0; i < count; i++) {
@@ -675,8 +694,37 @@ html:root .raung b{color:#fff}
 </script>
 <script>
 (() => {
+  const c = window.__CFG || {}, d = document.documentElement;
+  const tema = { midnight: "planet", warm: "scorpio", classic: "langit", sage: "hutan", dusk: "lubang" }[c.style] || "planet";
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  const mode = () => d.classList.toggle("gelap", c.theme === "dark" || (c.theme !== "light" && mq.matches));
+  d.removeAttribute("data-style"); d.removeAttribute("data-theme"); d.dataset.t = tema;
+  mode(); mq.addEventListener("change", mode);
+  document.querySelectorAll("canvas.gl").forEach((cv) => {
+    if (!["planet", "scorpio", "lubang"].includes(tema)) cv.remove();
+    else if (tema !== "planet" && cv.dataset.fs !== "gunung") {
+      cv.dataset.fs = tema;
+      if (tema === "lubang") cv.dataset.y = "0.55";
+      if (cv.parentElement.id === "gate") cv.dataset.y = tema === "lubang" ? "-0.82" : "-0.5";
+    }
+  });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  addEventListener("pointerdown", (e) => {
+    for (let i = 0; i < 8; i++) {
+      const el = document.createElement("i"), a = i * Math.PI / 4;
+      el.className = "percik";
+      el.style.cssText = `left:${e.clientX - 6}px;top:${e.clientY - 6}px;--x:${Math.cos(a) * 54}px;--y:${Math.sin(a) * 54}px`;
+      el.addEventListener("animationend", () => el.remove());
+      document.body.append(el);
+    }
+  });
+})();
+</script>
+<script>
+(() => {
   const HEAD = `precision highp float;
-  uniform vec2 res; uniform float t, cy, sc;
+  uniform vec2 res; uniform float t, cy, sc, lg;
+  vec3 terang(vec3 c,vec3 base,vec3 ink){return mix(c,mix(base,ink,clamp(dot(c,vec3(.3,.6,.4))*1.9-.08,0.,.8)),lg);}
   float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
   float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
     return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
@@ -723,7 +771,46 @@ html:root .raung b{color:#fff}
       col+=vec3(.16,.32,.75)*arm*dust*exp(-r*2.6)*1.5;
       col+=vec3(1.,.82,.55)*exp(-r*13.)*.55;
       col+=vec3(.75,.85,1.)*(stars(u*38.+vec2(t*.05,sc*3.),.93)+stars(u*70.+vec2(t*.09,sc*7.),.95)*.6);
-      gl_FragColor=vec4(col,1.);
+      gl_FragColor=vec4(terang(col,vec3(.92,.94,.99),vec3(.2,.34,.72)),1.);
+    }`,
+    scorpio: `vec3 S(vec2 p,vec2 a,vec2 b,float i,float ph){
+      vec2 pa=p-a, ba=b-a; float k=clamp(dot(pa,ba)/dot(ba,ba),0.,1.), d=length(pa-ba*k), e=length(p-b);
+      float tw=.8+.2*sin(t*2.5+i*2.), pulse=exp(-pow((i+k-ph)*1.4,2.));
+      return vec3(.55,.62,.85)*exp(-d*300.)*.45 + vec3(1.,.66,.32)*pulse*exp(-d*70.) + vec3(1.,.93,.82)*(exp(-e*120.)*1.4+exp(-e*28.)*.3)*tw;
+    }
+    void main(){
+      vec2 m=(2.*gl_FragCoord.xy-res)/min(res.x,res.y); vec2 p=m*.55; p.y-=cy*.5-.1;
+      float neb=fbm(vec3(m*1.7+vec2(t*.015,sc*.2),2.)), ph=mod(t*2.,13.);
+      vec3 col=vec3(.02,.022,.05)+vec3(.04,.1,.2)*smoothstep(.4,.85,neb)+vec3(.22,.1,.02)*smoothstep(.55,.9,fbm(vec3(m*3.-t*.02,5.)));
+      col+=vec3(.8,.84,1.)*stars(m*22.+vec2(t*.04,sc*4.),.92);
+      col+=S(p,vec2(.30,.44),vec2(.20,.29),0.,ph)+S(p,vec2(.35,.32),vec2(.20,.29),0.,ph)+S(p,vec2(.32,.18),vec2(.20,.29),0.,ph);
+      col+=S(p,vec2(.20,.29),vec2(.10,.23),1.,ph)+S(p,vec2(.10,.23),vec2(.03,.17),2.,ph)+S(p,vec2(.03,.17),vec2(-.04,.06),3.,ph);
+      col+=S(p,vec2(-.04,.06),vec2(-.07,-.09),4.,ph)+S(p,vec2(-.07,-.09),vec2(-.08,-.23),5.,ph)+S(p,vec2(-.08,-.23),vec2(-.17,-.30),6.,ph);
+      col+=S(p,vec2(-.17,-.30),vec2(-.29,-.31),7.,ph)+S(p,vec2(-.29,-.31),vec2(-.37,-.23),8.,ph)+S(p,vec2(-.37,-.23),vec2(-.33,-.14),9.,ph)+S(p,vec2(-.33,-.14),vec2(-.26,-.17),10.,ph);
+      col+=vec3(1.,.48,.16)*exp(-length(p-vec2(.10,.23))*22.)*(.7+.3*sin(t*1.6));
+      gl_FragColor=vec4(terang(col,vec3(.96,.94,.91),vec3(.55,.27,.12)),1.);
+    }`,
+    lubang: `void main(){
+      vec2 m=(2.*gl_FragCoord.xy-res)/min(res.x,res.y); m.y-=cy;
+      float an=.22; m=mat2(cos(an),-sin(an),sin(an),cos(an))*m;
+      float r=length(m), R=.27;
+      vec2 p=m*(1.-.075/(r*r+.09));
+      vec3 col=vec3(.012,.01,.016)+vec3(.09,.05,.03)*smoothstep(.45,.85,fbm(vec3(p*1.8+t*.01,7.)));
+      col+=vec3(.95,.9,.85)*stars(p*24.+vec2(t*.04,sc*4.),.91);
+      vec2 q=vec2(m.x,m.y*3.4); float rd=length(q), a=atan(q.y,q.x), b=a+t*.55-rd*3.2;
+      float gas=.35+1.3*pow(fbm(vec3(cos(b)*2.3,sin(b)*2.3,rd*8.)),2.)*1.6;
+      float disk=smoothstep(.31,.43,rd)*smoothstep(1.12,.45,rd)*gas*(1.-.45*cos(a));
+      vec3 hot=mix(vec3(1.,.94,.82),vec3(1.,.45,.08),smoothstep(.36,.85,rd));
+      float w=atan(m.y,m.x), c=w+t*.4;
+      float halo=exp(-abs(r-R*1.45)*17.)*(.35+fbm(vec3(cos(c)*3.,sin(c)*3.,r*14.)))*smoothstep(-.2,.3,m.y);
+      col+=vec3(1.,.62,.24)*halo;
+      col+=vec3(1.,.8,.55)*exp(-abs(r-R*1.07)*70.);
+      float hole=smoothstep(R,R-.012,r);
+      col*=1.-hole;
+      float front=step(q.y,0.);
+      col+=hot*disk*(front+(1.-front)*(1.-hole));
+      vec3 out_=terang(col,vec3(.96,.94,.91),vec3(.5,.25,.06));
+      gl_FragColor=vec4(mix(out_,vec3(.07,.05,.05),lg*hole*(1.-clamp(disk*front,0.,1.))),1.);
     }`,
     gunung: `float ridge(float x,float seed){return fbm(vec3(x,seed,0.));}
     void main(){
@@ -763,7 +850,7 @@ html:root .raung b{color:#fff}
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const U = (name) => gl.getUniformLocation(pr, name), res = U("res"), time = U("t"), scroll = U("sc");
+    const U = (name) => gl.getUniformLocation(pr, name), res = U("res"), time = U("t"), scroll = U("sc"), light = U("lg");
     gl.uniform1f(U("cy"), +cv.dataset.y);
     let seen = true, last = 0, slow = 0, q = 1;
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(cv);
@@ -775,9 +862,10 @@ html:root .raung b{color:#fff}
       const gate = cv.parentElement.id === "gate";
       const tertutup = cv.id === "galaksi" && !document.getElementById("gate").classList.contains("open") && !calm;
       if (seen && !tertutup && !(gate && cv.parentElement.classList.contains("open") && getComputedStyle(cv.parentElement).opacity < 0.02)) {
-        const k = q * (cv.dataset.fs === "galaxy" ? 0.55 : Math.min(devicePixelRatio || 1, cv.dataset.fs === "planet" ? 1.1 : 0.9)), w = Math.round(cv.clientWidth * k), ht = Math.round(cv.clientHeight * k);
+        const k = q * (cv.id === "galaksi" ? 0.55 : Math.min(devicePixelRatio || 1, cv.dataset.fs === "planet" ? 1.1 : 0.9)), w = Math.round(cv.clientWidth * k), ht = Math.round(cv.clientHeight * k);
         if (cv.width !== w || cv.height !== ht) { cv.width = w; cv.height = ht; gl.viewport(0, 0, w, ht); }
-        gl.uniform2f(res, w, ht); gl.uniform1f(time, ms / 1000); gl.uniform1f(scroll, scrollY / innerHeight); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.uniform2f(res, w, ht); gl.uniform1f(time, ms / 1000); gl.uniform1f(scroll, scrollY / innerHeight);
+        gl.uniform1f(light, cv.id === "galaksi" && !document.documentElement.classList.contains("gelap") ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       if (!calm) requestAnimationFrame(draw);
     };

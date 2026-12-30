@@ -25,8 +25,8 @@ const DEFAULT_CONFIG = {
   ],
   "signatureLabel": "Dari aku,",
   "signatureName": "Jane",
-  "style": "classic",
-  "theme": "light",
+  "style": "midnight",
+  "theme": "auto",
   "mainPhoto": "assets/kosong.svg",
   "galleryPhotos": [
     "assets/kosong.svg",
@@ -35,7 +35,7 @@ const DEFAULT_CONFIG = {
   "musicUrl": "assets/music.mp3",
   "musicEnabled": true,
   "musicLoop": true,
-  "effect": "glow",
+  "effect": "jatuh",
   "musicBackground": true,
   "likes": [
     "Caramu tetap ngabarin walau lagi sibuk.",
@@ -87,7 +87,7 @@ function getStorageMode() {
 
 const VALID_STYLES = ["classic", "warm", "sage", "dusk", "midnight"];
 
-const VALID_EFFECTS = ["none", "glow", "petals", "love", "bubble", "kupu"];
+const VALID_EFFECTS = ["none", "glow", "petals", "love", "bubble", "kupu", "jatuh"];
 
 function normalizeConfig(parsed) {
   const safe = parsed && typeof parsed === "object" ? { ...parsed } : {};
