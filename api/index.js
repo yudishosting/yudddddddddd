@@ -25,7 +25,7 @@ const DEFAULT_CONFIG = {
   ],
   "signatureLabel": "Dari aku,",
   "signatureName": "Jane",
-  "style": "dusk",
+  "style": "classic",
   "theme": "light",
   "mainPhoto": "assets/kosong.svg",
   "galleryPhotos": [

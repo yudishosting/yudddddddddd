@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-style="dusk" data-theme="light">
+<html lang="id" data-style="classic" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -41,9 +41,9 @@ footer{margin-top:56px;text-align:right}
 footer b{display:block;font:500 40px/1.3 Fraunces,Georgia,serif}
 
 /* Preset 2: Senja Lembut — Tata letak default, palet dusty rose lembut */
-:root[data-style="dusk"]{--bg:#f4ebee;--ink:#341f27;--soft:#7e5c69;--frame:#e6d3da}
-@media (prefers-color-scheme:dark){:root[data-style="dusk"]:not([data-theme="light"]){--bg:#22161b;--ink:#f5eaee;--soft:#c2a3af;--frame:#332128}}
-:root[data-style="dusk"][data-theme="dark"]{--bg:#22161b;--ink:#f5eaee;--soft:#c2a3af;--frame:#332128}
+:root[data-style="classic"]{--bg:#f4ebee;--ink:#341f27;--soft:#7e5c69;--frame:#e6d3da}
+@media (prefers-color-scheme:dark){:root[data-style="classic"]:not([data-theme="light"]){--bg:#22161b;--ink:#f5eaee;--soft:#c2a3af;--frame:#332128}}
+:root[data-style="classic"][data-theme="dark"]{--bg:#22161b;--ink:#f5eaee;--soft:#c2a3af;--frame:#332128}
 
 /* Preset 3: Kertas Hangat — Natural, krem editorial, galeri geser 4:3 */
 :root[data-style="warm"]{--bg:#f6f1e9;--ink:#2b211b;--soft:#7c6a5c;--frame:#e6ddd0}
@@ -141,26 +141,48 @@ body:has(#gate:not(.open)){overflow:hidden}
 .raung b{display:block;font:italic 500 clamp(56px,16vw,84px)/1.1 "Cormorant Garamond",Georgia,serif}
 .raung p{max-width:22em;margin:6px auto 0}
 .raung svg{display:block;width:100%;height:auto}
-html:root:root:root{color-scheme:dark;--bg:#121722;--ink:#ebe7e0;--soft:#959eae;--frame:#1d2432}
-html:root:root:root body{background:var(--bg);color:var(--ink)}
-html:root .foto.utama{aspect-ratio:4/5;max-width:520px;border-radius:4px;box-shadow:none}
-.hero-head{max-width:520px;margin:24px auto 0;text-align:left}
-html:root .hero-head h1{font:300 clamp(48px,14vw,72px)/1.05 Fraunces,Georgia,serif}
-html:root .hero-head .sub{margin:10px 0 0}
-html:root main h2{font:400 22px/1.3 Fraunces,Georgia,serif;text-align:left;margin-bottom:18px}
-html:root .kutipan{font:300 26px/1.45 Fraunces,Georgia,serif;text-align:left;border-top:1px solid #333c4e;border-bottom:1px solid #333c4e;padding:32px 0}
-html:root #open-list>div{max-width:none;margin:0;text-align:left;border-top:1px solid #333c4e;padding:18px 0}
-html:root .lupa b{font:400 18px/1.4 Fraunces,Georgia,serif;color:#d8a764;margin-bottom:4px}
-html:root .harapan,html:root .harapan li{text-align:left;margin-inline:0}
-html:root .raung{background:none;border-radius:0;text-align:left;color:var(--ink)}
-html:root .raung .isi{padding:0}
-html:root .raung h2{margin:0;color:var(--soft);font:400 15px Figtree,system-ui,sans-serif}
-html:root .raung b{font:300 52px/1.2 Fraunces,Georgia,serif;color:#d8a764}
-html:root .raung p{margin:4px 0 20px;max-width:26em}
-html:root #gate{background:var(--bg);color:var(--ink)}
-html:root #gate h2{font:300 34px/1.3 Fraunces,Georgia,serif}
-#efek.glow i{background:#d8a764;box-shadow:0 0 8px 2px rgba(216,167,100,.6)}
-#efek.love i,#efek.petals i,#efek.kupu i{background:#8ba3c9}
+.raung{background:linear-gradient(#d3ddf0,#e9edf5 70%);color:#1d2742}
+.raung h2{color:#566085}
+#efek i,.pop{filter:none}
+html:root:root #efek.love i,html:root:root #efek.petals i,html:root:root #efek.kupu i,html:root:root .pop{background:#8099cc}
+html:root:root #efek.glow i{background:#8fa8dc;box-shadow:0 0 14px 5px #8fa8dc}
+html:root:root #efek.bubble i{background:radial-gradient(circle at 32% 30%,#fff,rgba(128,153,204,.35) 45%,rgba(90,116,170,.55))}
+.utama{box-shadow:0 18px 40px rgba(29,39,66,.18)}
+.hero-head{text-align:center}.hero-head .sub{margin-inline:auto}
+#page-title span{display:inline-block;animation:huruf .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes huruf{from{opacity:0;transform:translateY(40px) rotate(8deg)}}
+.kutipan span{opacity:.15;transition:opacity .4s}.kutipan span.on{opacity:1}
+.muncul{opacity:0;translate:-48px 0;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}
+.muncul.genap{translate:48px 0}
+.muncul.ada{opacity:1;translate:0}
+.raung.muncul{translate:-50% 0}.raung{translate:none}
+.raung.muncul{translate:0 48px}.raung.muncul.ada{translate:0}
+.raung.ada path{animation:naik 1.4s cubic-bezier(.2,.8,.2,1) both}
+.raung.ada path:nth-of-type(2){animation-delay:.2s}.raung.ada path:nth-of-type(3){animation-delay:.4s}
+@keyframes naik{from{transform:translateY(100px)}}
+@media (prefers-reduced-motion:reduce){#page-title span{animation:none}}
+.utama.buka{animation:buka 1.5s .35s cubic-bezier(.7,0,.2,1) both}
+.utama.buka img{animation:dekat 2.4s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes buka{from{clip-path:inset(48% 12% 48% 12% round 18px)}to{clip-path:inset(0 round 18px)}}
+@keyframes dekat{from{scale:1.35}}
+html:root:root #gate{background:#050a17;color:#eef3ff;padding-bottom:34vh}
+#gate>canvas{position:absolute;inset:0;width:100%;height:100%}
+#gate>:not(canvas){position:relative}
+html:root:root #gate p{color:#b9c8e8}
+html:root:root #gate button{color:#eef3ff;border-color:#8fb0ff}
+html:root:root:root{color-scheme:dark;--bg:#050a17;--ink:#e8eefb;--soft:#a9bbdd;--frame:#15213d;background:#050a17}
+html:root:root:root body{background:transparent;color:var(--ink)}
+#galaksi{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+html:root .surat,html:root #open-list>div{background:rgba(13,24,52,.62);border:1px solid rgba(143,176,255,.22);border-radius:18px;padding:18px 20px}
+html:root #open-list>div{margin-top:14px}
+html:root :is(.surat p,.kutipan,main h2,.suka li,.harapan li){text-shadow:0 1px 10px #050a17}
+html:root .lupa b{color:#f2c67c}
+html:root .raung{position:relative;left:auto;translate:none;width:auto;max-width:520px;height:520px;margin:96px auto;padding:0;border-radius:18px;overflow:hidden;background:#06102a;color:#eef3ff;border:1px solid rgba(143,176,255,.22)}
+html:root .raung.muncul{translate:0 48px}html:root .raung.muncul.ada{translate:0}
+html:root .raung canvas{position:absolute;inset:0;width:100%;height:100%}
+html:root .raung .isi{position:relative;z-index:1;padding:28px 22px 0;text-shadow:0 2px 12px #06102a}
+html:root .raung h2{color:#b9c8e8;text-align:center}
+html:root .raung b{color:#fff}
 </style>
 <!-- Data & tema dimuat dulu, supaya halaman pertama kali tampil sudah benar -->
 <script src="/api/boot"></script>
@@ -179,14 +201,12 @@ html:root #gate h2{font:300 34px/1.3 Fraunces,Georgia,serif}
 <div id="efek" aria-hidden="true"></div>
 <dialog id="zoom" aria-label="Foto diperbesar"><img alt=""></dialog>
 <div id="gate">
-  <div class="tiket">
-    <small>Tiket pendakian</small>
-    <h2 id="gate-name">Benta</h2>
-    <p>Dari <span id="gate-from">Jane</span>, khusus buat kamu.</p>
-    <hr>
-    <button type="button" id="gate-btn">Mulai jalan</button>
-  </div>
+  <canvas class="gl" data-fs="planet" data-y="-0.72" aria-hidden="true"></canvas>
+  <h2>Selamat datang,<br><span id="gate-name">Benta</span></h2>
+  <p>Ada sesuatu kecil buat kamu.</p>
+  <button type="button" id="gate-btn">Masuk</button>
 </div>
+<canvas class="gl" id="galaksi" data-fs="galaxy" data-y="0" aria-hidden="true"></canvas>
 <main>
   <div class="hero-head">
     <h1 id="page-title">Benta</h1>
@@ -236,23 +256,18 @@ html:root #gate h2{font:300 34px/1.3 Fraunces,Georgia,serif}
     <b id="met-date"></b>
   </section>
 
-  <section class="harapan" id="wishes" hidden>
-    <h2>Harapan aku</h2>
-    <ul id="wishes-list"></ul>
-  </section>
-
   <section class="raung" id="raung" hidden>
     <div class="isi">
       <h2>Wishlist kita berdua</h2>
       <b id="raung-title"></b>
       <p id="raung-text"></p>
     </div>
-    <svg viewBox="0 0 400 170" aria-hidden="true">
-      <circle cx="318" cy="44" r="18" fill="#e7b46a"/>
-      <path d="M0 132L70 92l46 22 60-30 70 40 62-28 92 42v32H0z" fill="#31476b"/>
-      <path d="M20 170L142 58l14 8 12-12 20 10 18-8 16 12 18-6 140 108z" fill="#4a6491"/>
-      <path d="M0 170v-24l78-20 92 30 84-24 146 26v12z" fill="#22324f"/>
-    </svg>
+    <canvas class="gl" data-fs="gunung" data-y="0" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="harapan" id="wishes" hidden>
+    <h2>Harapan aku</h2>
+    <ul id="wishes-list"></ul>
   </section>
 
   <footer><span id="sig-label">Dari aku,</span><b id="sig-name">Benta</b></footer>
@@ -305,7 +320,7 @@ html:root #gate h2{font:300 34px/1.3 Fraunces,Georgia,serif}
 
   function setEffect(name) {
     const layer = document.getElementById("efek");
-    const count = { glow: 9, petals: 18, love: 10, bubble: 18, kupu: 9 }[name] || 0;
+    const count = { glow: 22, petals: 18, love: 10, bubble: 18, kupu: 9 }[name] || 0;
     layer.className = count ? name : "";
     layer.replaceChildren();
     for (let i = 0; i < count; i++) {
@@ -384,7 +399,6 @@ html:root #gate h2{font:300 34px/1.3 Fraunces,Georgia,serif}
     $("raung").hidden = !cfg.wishlistTitle;
     $("raung-title").textContent = cfg.wishlistTitle || "";
     $("raung-text").textContent = cfg.wishlistText || "";
-    document.getElementById("gate-from").textContent = cfg.signatureName || "aku";
     requestAnimationFrame(updateGalleryState);
 
     document.title = cfg.title ? `Untuk ${cfg.title}` : "Untuk Benta";
@@ -627,6 +641,148 @@ html:root #gate h2{font:300 34px/1.3 Fraunces,Georgia,serif}
   }
 
   init();
+})();
+</script>
+<script>
+(() => {
+  const c = window.__CFG || {}, q = (x) => document.querySelector(x), all = (x) => document.querySelectorAll(x);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  q("#gate-btn").addEventListener("click", () => {
+    if (calm) return;
+    const pecah = (el, parts, fn) => el.replaceChildren(...parts.map((t, i) => {
+      const s = document.createElement("span"); s.textContent = t; fn(s, i); return s;
+    }));
+    q(".utama").classList.add("buka");
+    const h = q("#page-title");
+    h.setAttribute("aria-label", h.textContent);
+    pecah(h, [...h.textContent], (s, i) => { s.style.animationDelay = `${0.3 + i * 0.12}s`; });
+    const k = q(".kutipan");
+    if (k) pecah(k, k.textContent.trim().split(/\s+/).map((w) => w + " "), () => {});
+    const io = new IntersectionObserver((list) => list.forEach((x) => {
+      if (x.isIntersecting) { x.target.classList.add("ada"); io.unobserve(x.target); }
+    }), { threshold: 0.2 });
+    all(".surat p, .suka li, #open-list>div, .raung, .harapan li").forEach((e, i) => {
+      e.classList.add("muncul"); if (i % 2) e.classList.add("genap"); io.observe(e);
+    });
+    const maju = (el) => Math.min(1, Math.max(0, (innerHeight * 0.9 - el.getBoundingClientRect().top) / (innerHeight * 0.55)));
+    const gerak = () => {
+      if (k) { const n = k.children.length, v = maju(k) * n; [...k.children].forEach((s, i) => s.classList.toggle("on", i < v)); }
+    };
+    addEventListener("scroll", gerak, { passive: true });
+    gerak();
+  });
+})();
+</script>
+<script>
+(() => {
+  const HEAD = `precision highp float;
+  uniform vec2 res; uniform float t, cy, sc;
+  float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+  float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+               mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+  float stars(vec2 p,float cut){vec2 g=floor(p),f=fract(p)-.5;float k=h(vec3(g,3.));
+    return step(cut,k)*smoothstep(.22,0.,length(f))*(.6+.4*sin(t*2.+k*90.));}
+  `;
+  const FS = {
+    planet: `  vec3 spin(vec3 p,float a){return vec3(cos(a)*p.x+sin(a)*p.z,p.y,cos(a)*p.z-sin(a)*p.x);}
+  void main(){
+    vec2 u=(2.*gl_FragCoord.xy-res)/min(res.x,res.y); u.y-=cy;
+    float R=.68, d=length(u);
+    vec3 L=normalize(vec3(-.65,.45,.6)), col=vec3(.02,.04,.09);
+    col+=vec3(.7,.8,1.)*step(.9975,h(vec3(floor(gl_FragCoord.xy/2.),1.)))*(.35+.25*sin(t*1.5+gl_FragCoord.x));
+    col+=vec3(.25,.48,1.)*exp(-max(d-R,0.)*9.)*.55*clamp(dot(normalize(vec3(u,.25)),L)+.55,0.,1.);
+    vec2 r=vec2(.94*u.x+.34*u.y,-.34*u.x+.94*u.y); r.y*=3.6;
+    float rr=length(r), ring=exp(-abs(rr-1.02)*55.), z=sqrt(max(R*R-d*d,0.));
+    float a=atan(r.y,r.x), comet=pow(.5+.5*cos(a-t*.7),24.);
+    if(d<R){
+      vec3 N=vec3(u,z)/R, p=spin(N,t*.16);
+      float land=smoothstep(.5,.56,fbm(p*2.6)), cloud=smoothstep(.48,.8,fbm(spin(N,t*.23)*3.4+7.));
+      vec3 s=mix(vec3(.03,.16,.42)+.12*fbm(p*7.),vec3(.16,.34,.36)+.18*fbm(p*9.),land);
+      s=mix(s,vec3(.92,.95,1.),cloud*.85);
+      float day=smoothstep(-.18,.55,dot(N,L));
+      vec3 c=s*(.05+1.15*day);
+      c+=vec3(1.,.72,.35)*land*step(.74,n(p*38.))*(1.-day)*.8;
+      c+=vec3(.5,.7,1.)*pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),28.)*(1.-land)*.6;
+      c+=vec3(.3,.55,1.)*pow(1.-N.z,2.5)*(.2+day);
+      col=mix(col,c,smoothstep(R,R-.008,d));
+    }
+    if(d>R || r.y<0.) col+=vec3(.55,.72,1.)*ring*(.3+1.8*comet);
+    gl_FragColor=vec4(col,1.);
+  }`,
+    galaxy: `void main(){
+      vec2 u=(gl_FragCoord.xy-.5*res)/res.y;
+      vec2 c=u-vec2(.12,.18-sc*.04); float an=.5;
+      c=mat2(cos(an),-sin(an),sin(an),cos(an))*c; c.y*=1.9;
+      float r=length(c), a=atan(c.y,c.x);
+      float arm=pow(.5+.5*cos(2.*a-log(r+.02)*7.+t*.25),2.);
+      float dust=fbm(vec3(c*6.,t*.03)), neb=fbm(vec3(u*2.2+vec2(t*.01,sc*.15),1.));
+      vec3 col=vec3(.012,.025,.065);
+      col+=vec3(.03,.16,.28)*smoothstep(.42,.85,neb);
+      col+=vec3(.16,.32,.75)*arm*dust*exp(-r*2.6)*1.5;
+      col+=vec3(1.,.82,.55)*exp(-r*13.)*.55;
+      col+=vec3(.75,.85,1.)*(stars(u*38.+vec2(t*.05,sc*3.),.93)+stars(u*70.+vec2(t*.09,sc*7.),.95)*.6);
+      gl_FragColor=vec4(col,1.);
+    }`,
+    gunung: `float ridge(float x,float seed){return fbm(vec3(x,seed,0.));}
+    void main(){
+      vec2 q=gl_FragCoord.xy/res; float asp=res.x/res.y, x=(q.x-.5)*asp, y=q.y;
+      vec3 col=mix(vec3(.05,.17,.3),vec3(.015,.03,.09),smoothstep(.2,.9,y));
+      col+=vec3(.7,.82,1.)*stars(vec2(x,y)*45.,.94)*step(.4,y);
+      float w=fbm(vec3(x*2.+t*.06,y*1.2,t*.05));
+      float band=exp(-pow((y-.66-.16*(w-.5)-.03*sin(x*4.+t*.3))*9.,2.));
+      col+=vec3(.08,.55,.55)*band*(.35+.8*fbm(vec3(x*14.-t*.2,t*.1,2.)));
+      vec2 m=vec2(x-asp*.3,y-.57); float md=length(m);
+      col+=vec3(1.,.88,.62)*(smoothstep(.052,.047,md)+exp(-md*11.)*.4);
+      float peak=min(.58-abs(x+.02)*1.25,.4)+(ridge(x*16.,4.)-.5)*.09+(ridge(x*4.,9.)-.5)*.08;
+      float far=.2+(ridge(x*3.+2.,1.)-.5)*.3;
+      col=mix(col,vec3(.12,.25,.44),smoothstep(.004,-.004,y-far));
+      float face=smoothstep(.004,-.004,y-peak);
+      vec3 rock=vec3(.055,.11,.23)+vec3(.12,.2,.34)*smoothstep(.45,.75,fbm(vec3(x*9.-y*5.,y*14.,0.)))*smoothstep(-.1,.3,x);
+      rock+=vec3(.5,.65,.9)*exp(-(peak-y)*90.)*.5;
+      col=mix(col,rock,face);
+      float fog=fbm(vec3(x*3.-t*.12,y*9.,t*.04));
+      col+=vec3(.22,.36,.55)*smoothstep(.4,.8,fog)*exp(-pow((y-.13)*11.,2.));
+      float near=.09+(ridge(x*4.+7.,5.)-.5)*.16;
+      col=mix(col,vec3(.012,.03,.075),smoothstep(.004,-.004,y-near));
+      gl_FragColor=vec4(col,1.);
+    }`
+  };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("canvas.gl").forEach((cv) => {
+    const gl = cv.getContext("webgl", { antialias: false });
+    if (!gl) return;
+    const pr = gl.createProgram();
+    [[gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"], [gl.FRAGMENT_SHADER, HEAD + FS[cv.dataset.fs]]].forEach(([type, src]) => {
+      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(sh));
+      gl.attachShader(pr, sh);
+    });
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const U = (name) => gl.getUniformLocation(pr, name), res = U("res"), time = U("t"), scroll = U("sc");
+    gl.uniform1f(U("cy"), +cv.dataset.y);
+    let seen = true, last = 0, slow = 0, q = 1;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(cv);
+    const draw = (ms) => {
+      if (!calm && ms - last < 32) { requestAnimationFrame(draw); return; }
+      slow = ms - last > 50 && seen ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 20 && q > 0.55) { q -= 0.15; slow = 0; }
+      last = ms;
+      const gate = cv.parentElement.id === "gate";
+      const tertutup = cv.id === "galaksi" && !document.getElementById("gate").classList.contains("open") && !calm;
+      if (seen && !tertutup && !(gate && cv.parentElement.classList.contains("open") && getComputedStyle(cv.parentElement).opacity < 0.02)) {
+        const k = q * (cv.dataset.fs === "galaxy" ? 0.55 : Math.min(devicePixelRatio || 1, cv.dataset.fs === "planet" ? 1.1 : 0.9)), w = Math.round(cv.clientWidth * k), ht = Math.round(cv.clientHeight * k);
+        if (cv.width !== w || cv.height !== ht) { cv.width = w; cv.height = ht; gl.viewport(0, 0, w, ht); }
+        gl.uniform2f(res, w, ht); gl.uniform1f(time, ms / 1000); gl.uniform1f(scroll, scrollY / innerHeight); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      if (!calm) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  });
 })();
 </script>
 </body>
