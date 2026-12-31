@@ -123,7 +123,7 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
         <div class="box-head">
           <span>Lagu Latar</span>
           <div class="actions">
-            <label class="btn btn-ghost btn-sm" for="upload-music-input">Ganti Lagu</label>
+            <label class="btn btn-ghost btn-sm" for="upload-music-input">Ganti Lagu (maks 8 MB)</label>
             <input id="upload-music-input" type="file" accept="audio/*" class="hidden">
             <button type="button" class="btn btn-danger btn-sm" id="remove-music-btn">Hapus</button>
           </div>
@@ -349,10 +349,44 @@ audio.preview-audio{width:100%;margin-top:8px;height:38px}
     });
   }
 
+  async function uploadInChunks(blob, mime) {
+    const size = 3 * 1024 * 1024;
+    const total = Math.ceil(blob.size / size);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    let data = {};
+    for (let i = 0; i < total; i++) {
+      setStatus(els.adminStatus, `Mengunggah lagu... bagian ${i + 1} dari ${total}`);
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/octet-stream",
+          "X-Admin-Token": state.token,
+          "X-Upload-Id": id,
+          "X-Chunk-Index": String(i),
+          "X-Chunk-Total": String(total),
+          "X-File-Type": mime
+        },
+        body: blob.slice(i * size, (i + 1) * size)
+      });
+      data = await res.json();
+      if (!res.ok) {
+        if (res.status === 401) handleUnauthorized();
+        throw new Error(data.error || "Gagal mengunggah file.");
+      }
+    }
+    return data.path;
+  }
+
   async function uploadBinaryFile(file, isImage) {
     const payloadBlob = isImage ? await compressImageIfNeeded(file) : file;
     const mime = payloadBlob.type || file.type || (isImage ? "image/jpeg" : "audio/mpeg");
 
+    if (!isImage && payloadBlob.size > 8 * 1024 * 1024) {
+      throw new Error("Lagu maksimal 8 MB.");
+    }
+    if (!isImage && state.storageMode !== "local" && payloadBlob.size > MAX_VERCEL_UPLOAD_BYTES) {
+      return uploadInChunks(payloadBlob, mime);
+    }
     if (state.storageMode !== "local" && payloadBlob.size > MAX_VERCEL_UPLOAD_BYTES) {
       throw new Error("Ukuran file melebihi batas upload Vercel (maksimal ~4.2 MB).");
     }

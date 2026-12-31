@@ -325,6 +325,43 @@ function parseDataUrlUpload(dataUrl) {
   return parseMimeUpload(mime, buffer);
 }
 
+async function handleChunk(req) {
+  const id = String(req.headers["x-upload-id"]);
+  const index = Number(req.headers["x-chunk-index"]);
+  const total = Number(req.headers["x-chunk-total"]);
+  if (!/^[a-z0-9]{8,32}$/.test(id) || ![2, 3].includes(total) || !Number.isInteger(index) || index < 0 || index >= total) {
+    throw new Error("Potongan file tidak valid.");
+  }
+  const { put, list, del } = require("@vercel/blob");
+  const chunk = await readRawBody(req);
+  if (chunk.length > 3 * 1024 * 1024) throw new Error("Potongan file terlalu besar.");
+
+  if (index < total - 1) {
+    await put(`tmp/${id}-${index}`, chunk, {
+      access: "public",
+      contentType: "application/octet-stream",
+      addRandomSuffix: false,
+      allowOverwrite: true
+    });
+    return { ok: true };
+  }
+
+  const { blobs } = await list({ prefix: `tmp/${id}-` });
+  if (blobs.length !== total - 1) throw new Error("Upload tidak lengkap, coba lagi.");
+  blobs.sort((x, y) => x.pathname.localeCompare(y.pathname));
+  const parts = [];
+  for (const blob of blobs) {
+    const part = await fetch(blob.url, { cache: "no-store" });
+    if (!part.ok) throw new Error("Gagal menggabungkan file, coba lagi.");
+    parts.push(Buffer.from(await part.arrayBuffer()));
+  }
+  const parsed = parseMimeUpload(req.headers["x-file-type"], Buffer.concat([...parts, chunk]));
+  await del(blobs.map((b) => b.url));
+  if (!parsed || parsed.kind !== "lagu") throw new Error("Format audio tidak didukung.");
+  if (parsed.buffer.length > 8 * 1024 * 1024) throw new Error("Lagu maksimal 8 MB.");
+  return { path: await storeUploadedBuffer(parsed.buffer, parsed.ext, parsed.mime, parsed.kind) };
+}
+
 async function handler(req, res) {
   const parsedUrl = new URL(req.url || "/", "http://localhost");
   const pathname = parsedUrl.pathname;
@@ -376,6 +413,11 @@ async function handler(req, res) {
     }
 
     try {
+      // Lagu besar dikirim per potongan karena Vercel membatasi ukuran sekali kirim
+      if (req.headers["x-upload-id"]) {
+        return sendJson(res, 200, await handleChunk(req));
+      }
+
       const contentType = String(req.headers["content-type"] || "").toLowerCase();
       let parsed = null;
 
