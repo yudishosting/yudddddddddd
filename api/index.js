@@ -25,8 +25,8 @@ const DEFAULT_CONFIG = {
   ],
   "signatureLabel": "Dari aku,",
   "signatureName": "Jane",
-  "style": "midnight",
-  "theme": "auto",
+  "style": "classic",
+  "theme": "light",
   "mainPhoto": "assets/kosong.svg",
   "galleryPhotos": [
     "assets/kosong.svg",
@@ -35,7 +35,7 @@ const DEFAULT_CONFIG = {
   "musicUrl": "assets/music.mp3",
   "musicEnabled": true,
   "musicLoop": true,
-  "effect": "jatuh",
+  "effect": "stars",
   "musicBackground": true,
   "likes": [
     "Caramu tetap ngabarin walau lagi sibuk.",
@@ -87,7 +87,7 @@ function getStorageMode() {
 
 const VALID_STYLES = ["classic", "warm", "sage", "dusk", "midnight"];
 
-const VALID_EFFECTS = ["none", "glow", "petals", "love", "bubble", "kupu", "jatuh"];
+const VALID_EFFECTS = ["none", "stars", "shooting", "bubble", "glow", "petals", "kupu"];
 
 function normalizeConfig(parsed) {
   const safe = parsed && typeof parsed === "object" ? { ...parsed } : {};
@@ -96,7 +96,7 @@ function normalizeConfig(parsed) {
     safe.style = "dusk";
     safe.theme = "light";
     safe.musicLoop = true;
-    if (!["glow", "petals", "love"].includes(safe.effect)) safe.effect = "love";
+    if (!["glow", "petals", "stars"].includes(safe.effect)) safe.effect = "stars";
   }
   return {
     title: typeof safe.title === "string" && safe.title.trim() ? safe.title.trim() : DEFAULT_CONFIG.title,
@@ -112,7 +112,7 @@ function normalizeConfig(parsed) {
         ? safe.signatureName.trim()
         : DEFAULT_CONFIG.signatureName,
     likes: Array.isArray(safe.likes) ? safe.likes.map((v) => String(v).trim()).filter(Boolean) : DEFAULT_CONFIG.likes,
-    effect: VALID_EFFECTS.includes(safe.effect) ? safe.effect : "love",
+    effect: VALID_EFFECTS.includes(safe.effect) ? safe.effect : "stars",
     photoCaption: typeof safe.photoCaption === "string" ? safe.photoCaption.trim() : DEFAULT_CONFIG.photoCaption,
     wishlistTitle: typeof safe.wishlistTitle === "string" ? safe.wishlistTitle.trim() : DEFAULT_CONFIG.wishlistTitle,
     wishlistText: typeof safe.wishlistText === "string" ? safe.wishlistText.trim() : DEFAULT_CONFIG.wishlistText,

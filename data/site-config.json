@@ -8,8 +8,8 @@
   ],
   "signatureLabel": "Dari aku,",
   "signatureName": "Jane",
-  "style": "midnight",
-  "theme": "auto",
+  "style": "classic",
+  "theme": "light",
   "mainPhoto": "assets/kosong.svg",
   "galleryPhotos": [
     "assets/kosong.svg",
@@ -18,7 +18,7 @@
   "musicUrl": "assets/music.mp3",
   "musicEnabled": true,
   "musicLoop": true,
-  "effect": "jatuh",
+  "effect": "stars",
   "musicBackground": true,
   "likes": [
     "Caramu tetap ngabarin walau lagi sibuk.",
